@@ -6,6 +6,7 @@ import type { NewNote } from '../../types/note.ts';
 
 interface NoteFormProps {
   onClose: () => void;
+  isSubmitting: boolean;
   onSubmit: (values: NewNote) => void;
 }
 
@@ -29,7 +30,7 @@ const NoteFormSchema = Yup.object().shape({
     .required('Tag is required'),
 });
 
-function NoteForm({ onClose, onSubmit }: NoteFormProps) {
+function NoteForm({ onClose, onSubmit, isSubmitting }: NoteFormProps) {
   const handleSubmit = (values: NewNote, actions: FormikHelpers<NewNote>) => {
     onSubmit(values);
     actions.resetForm();
@@ -76,7 +77,11 @@ function NoteForm({ onClose, onSubmit }: NoteFormProps) {
           <button type="button" className={css.cancelButton} onClick={onClose}>
             Cancel
           </button>
-          <button type="submit" className={css.submitButton} disabled={false}>
+          <button
+            type="submit"
+            className={css.submitButton}
+            disabled={isSubmitting}
+          >
             Create note
           </button>
         </div>

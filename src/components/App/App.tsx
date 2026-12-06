@@ -47,11 +47,12 @@ function App() {
     1000
   );
 
-  const mutation = useMutation({
+  const createMutation = useMutation({
     mutationFn: createNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notes'] });
       setOpenModal(false);
+      toast.success('Note was successfully created!');
     },
     onError: (error) => {
       const message = axios.isAxiosError<{ message?: string }>(error)
@@ -65,6 +66,7 @@ function App() {
     mutationFn: deleteNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notes'] });
+      toast.success('Note was successfully deleted!');
     },
     onError: (error) => {
       const message = axios.isAxiosError<{ message?: string }>(error)
@@ -75,7 +77,7 @@ function App() {
   });
 
   const handleSubmit = (newNote: NewNote) => {
-    mutation.mutate(newNote);
+    createMutation.mutate(newNote);
   };
 
   const handleDelete = (id: string) => {
@@ -115,6 +117,7 @@ function App() {
           <NoteForm
             onClose={() => setOpenModal(false)}
             onSubmit={handleSubmit}
+            isSubmitting={createMutation.isPending}
           />
         </Modal>
       )}
